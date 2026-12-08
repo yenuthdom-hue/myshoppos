@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="utf-8">
+  <title>LONG GE Hotpot Express - POS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#8e1c17">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <b>🍜 LONG GE Hotpot Express</b>
+    <small>ប្រព័ន្ធលក់ / POS</small>
+  </div>
+  <nav id="nav">
+    <button data-t="order" class="active">🧾 លក់ (Order)</button>
+    <button data-t="menu">📋 មុខម្ហូប (Menu)</button>
+    <button data-t="stock">📦 ស្តុក (Stock)</button>
+    <button id="hb">📜 ប្រវត្តិ (History)</button>
+  </nav>
+</header>
+
+<!-- ORDER -->
+<section id="v-order" class="container">
+  <div class="tabs" id="ctabs"></div>
+  <div class="two">
+    <div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <aside class="card cart">
+      <b class="cart-title">ការបញ្ជាទិញ Order #<span id="no">1</span></b>
+      <select id="type">
+        <option>ញ៉ាំនៅហាង Dine-in</option>
+        <option>យកទៅ Takeaway</option>
+      </select>
+      <input id="tbl" placeholder="តុ / ឈ្មោះ Table / name">
+      <input id="note" placeholder="ចំណាំផ្សេងៗ (ឧ. មិនហឹរ / ថែមបន្លែ)">
+      
+      <div id="lines" class="lines">
+        <div class="empty-msg">ចុចមុខម្ហូបដើម្បីបន្ថែម Tap an item to add</div>
+      </div>
+
+      <div class="tot">
+        <span>សរុប Total</span>
+        <span id="tot">0៛</span>
+      </div>
+      <div class="mu" id="usd">≈ $0.00</div>
+      
+      <input id="paid" type="number" placeholder="ប្រាក់ទទួល Cash received (៛)">
+      <div class="mu" id="chg"></div>
+      
+      <button class="btn k w" id="kot">🖨️ វាយបុងចុងភៅ (Kitchen)</button>
+      <button class="btn p w" id="pay">✔ គិតលុយ & ព្រីនវិក្កយបត្រ</button>
+      <button class="btn w" id="clr">សម្អាត Clear</button>
+    </aside>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="v-menu" class="container" hidden>
+  <div class="card">
+    <b>បន្ថែមមុខម្ហូប Add item</b>
+    <div class="frm" style="margin-top:10px">
+      <input id="nI" placeholder="Emoji 🍜" maxlength="4">
+      <input id="nK" placeholder="ឈ្មោះខ្មែរ">
+      <input id="nE" placeholder="English name">
+      <input id="nP" type="number" placeholder="តម្លៃ Price ៛">
+      <select id="nC">
+        <option value="hotpot">បន្ទះ Hotpot</option>
+        <option value="soup">ស៊ុប Soup</option>
+        <option value="drink">ភេសជ្ជៈ Drinks</option>
+      </select>
+      <input id="nS" type="number" placeholder="ស្តុក Stock">
+      <button class="btn p" id="addItem">+ បន្ថែម Add</button>
+    </div>
+    <div id="mlist" style="margin-top:15px"></div>
+  </div>
+</section>
+
+<!-- STOCK -->
+<section id="v-stock" class="container" hidden>
+  <div class="sum" id="sum"></div>
+  <div class="card" id="slist"></div>
+</section>
+
+<div class="modal" id="m"><div class="box" id="mb"></div></div>
+
+<!-- កន្លែងសម្រាប់ព្រីនបុង (Thermal Printer 80mm) -->
+<div id="print-area"></div>
+
+<script src="index.js" defer></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
